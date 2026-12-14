@@ -1,17 +1,16 @@
-name: Build APK
-on: workflow_dispatch
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - name: Build
-        id: buildozer
-        uses: ArtemSBulgakov/buildozer-action@v1
-        with:
-          command: buildozer android debug
-          buildozer_version: master
-      - uses: actions/upload-artifact@v4
-        with:
-          name: package
-          path: ${{ steps.buildozer.outputs.filename }}
+[app]
+title = Blokolom
+package.name = blokolom
+package.domain = org.example
+source.dir = .
+source.include_exts = py,png,jpg,json
+version = 1.0
+requirements = python3,pygame
+orientation = portrait
+fullscreen = 1
+android.api = 33
+android.archs = arm64-v8a
+android.accept_sdk_license = True
+
+[buildozer]
+log_level = 2
